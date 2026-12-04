@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>CoffeeShop</title>
+</head>
+<body>
+    <h1>Каталог кофе</h1>
+    {% for coffee in coffees %}
+        <div>
+            <h3>{{ coffee.name }}</h3>
+            <p>{{ coffee.description }}</p>
+            <p>Цена: {{ coffee.price }} ₽</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>Пока кофе нет.</p>
+    {% endfor %}
+    {% if role == 'admin' %}
+        <h2>Добавить кофе</h2>
+        <form id="coffeeForm">
+            <input type="text" name="name" placeholder="Название кофе" required />
+            <br /><br />
+            <textarea name="description" placeholder="Описание кофе"></textarea>
+            <br /><br />
+            <input
+                type="number"
+                name="price"
+                placeholder="Цена"
+                min="0.01"
+                step="0.01"
+                required
+            />
+            <br /><br />
+            <button type="submit">Добавить кофе</button>
+        </form>
+        <p id="coffeeMessage"></p>
+    {% endif %}
+    <script src="/static/script.js"></script>
+</body>
+</html>
