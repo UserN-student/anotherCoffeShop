@@ -1,40 +1,33 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>CoffeeShop</title>
-</head>
+<head><meta charset="UTF-8"><title>CoffeeShop</title></head>
 <body>
+    <a href="/login">Войти</a> | <a href="/registration">Регистрация</a>
     <h1>Каталог кофе</h1>
-    {% for coffee in coffees %}
-        <div>
-            <h3>{{ coffee.name }}</h3>
-            <p>{{ coffee.description }}</p>
-            <p>Цена: {{ coffee.price }} ₽</p>
-        </div>
-        <hr>
-    {% else %}
-        <p>Пока кофе нет.</p>
-    {% endfor %}
+    <table border="1" cellpadding="6">
+        <tr><th>Название</th><th>Описание</th><th>Цена</th>{% if role == 'admin' %}<th>Действия</th>{% endif %}</tr>
+        {% for coffee in coffees %}
+        <tr>
+            <td>{{ coffee.name }}</td><td>{{ coffee.description or '' }}</td><td>{{ coffee.price }}</td>
+            {% if role == 'admin' %}
+            <td><button onclick="editCoffee(this, {{ coffee.id }})">Редактировать</button>
+            <button onclick="deleteCoffee({{ coffee.id }})">Удалить</button></td>
+            {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="{{ 4 if role == 'admin' else 3 }}">Пока кофе нет.</td></tr>
+        {% endfor %}
+    </table>
     {% if role == 'admin' %}
-        <h2>Добавить кофе</h2>
-        <form id="coffeeForm">
-            <input type="text" name="name" placeholder="Название кофе" required />
-            <br /><br />
-            <textarea name="description" placeholder="Описание кофе"></textarea>
-            <br /><br />
-            <input
-                type="number"
-                name="price"
-                placeholder="Цена"
-                min="0.01"
-                step="0.01"
-                required
-            />
-            <br /><br />
-            <button type="submit">Добавить кофе</button>
-        </form>
-        <p id="coffeeMessage"></p>
+    <h2 id="formTitle">Добавить кофе</h2>
+    <form id="coffeeForm">
+        <input name="name" placeholder="Название кофе" required maxlength="100"><br><br>
+        <textarea name="description" placeholder="Описание кофе"></textarea><br><br>
+        <input type="number" name="price" placeholder="Цена" min="0.01" step="0.01" required><br><br>
+        <button type="submit" id="saveButton">Добавить кофе</button>
+        <button type="button" onclick="resetCoffee()">Отмена</button>
+    </form>
+    <p id="coffeeMessage"></p>
     {% endif %}
     <script src="/static/script.js"></script>
 </body>
